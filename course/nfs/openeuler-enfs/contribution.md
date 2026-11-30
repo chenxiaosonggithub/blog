@@ -2,6 +2,19 @@
 
 nfs+（Enhanced NFS，简称 eNFS），是华为提出的，麒麟软件等公司共同参与开发的特性，对 Linux 内核原生 NFS 进行增强，通过多链路等技术很好的解决原生 NFS 客户端在性能和可靠性方面存在的一些不足，极大提升业务的性能与稳定性。
 
+# 2026年11月27日 [OLK-6.6] enfs bugfixes
+
+- [34个补丁](https://atomgit.com/openeuler/kernel/pull/31497/commit)
+<!--
+总:
+4 +7  +16 +9  +6 +12 +5  +34  = 93
+15+355+537+314+61+440+279+475 = 2476
+
+2026:
+34
+475
+-->
+
 # [2025年10月16日 openEuler/kernel: enfs: add new path state PM_STATE_UNSTABLE](https://gitee.com/openeuler/kernel/pulls/18249/commits)
 
 5 个补丁，改动 279 行。
