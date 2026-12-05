@@ -73,7 +73,7 @@ create_full_patch() {
 		echo "From: mingqian218472 <zhangmingqian.zhang@huawei.com>"
 		echo "$header_str"
 		echo -e "\nSigned-off-by: mingqian218472 <zhangmingqian.zhang@huawei.com>"
-		curl https://gitee.com/src-openeuler/kernel/raw/openEuler-20.03-LTS-SP4/${patch_file}
+		cat /home/chenxiaosong/code/src-openeuler-kernel/000$1*
 	} > ${dir_name}/temp_filename && mv ${dir_name}/temp_filename ${dir_name}/${patch_file}
 }
 
@@ -81,3 +81,6 @@ mkdir ${dir_name}
 for ((index=1; index<=6; index=$((index + 1)))); do
 	create_full_patch ${index}
 done
+
+git am ${dir_name}/*
+git am /home/chenxiaosong/code/tmp/gnu-linux/nfs/enfs-4.19-patch/*
