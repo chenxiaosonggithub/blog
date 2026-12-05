@@ -1,4 +1,4 @@
-openeuler_path=/home/sonvhi/chenxiaosong/code/openeuler-kernel
+openeuler_path=/home/chenxiaosong/code/openeuler-kernel
 openeuler_patch_path=${openeuler_path}/enfs-patch/
 
 if [ $# -ne 1 ]; then
@@ -14,6 +14,57 @@ fi
 operation=$1
 
 enfs_patch_array=(
+	46d527053970 # 2026-11-25 2026-11-24 nfs/enfs: protect transport switches while installing iterator policies ChenXiaoSong <chenxiaosong@kylinos.cn>
+	d43687ee89d9 # 2026-11-25 2026-11-24 nfs/enfs: preallocate client root records before taking the cache lock ChenXiaoSong <chenxiaosong@kylinos.cn>
+	399e984fd352 # 2026-11-25 2026-11-24 nfs/enfs: prepare shard updates to retry NLM recovery ChenXiaoSong <chenxiaosong@kylinos.cn>
+	12c80f188b42 # 2026-11-24 2026-11-24 nfs/enfs: consume each destination address once when matching mounts ChenXiaoSong <chenxiaosong@kylinos.cn>
+	de22a6c42f82 # 2026-11-24 2026-11-24 nfs/enfs: reject inactive lifview responses ChenXiaoSong <chenxiaosong@kylinos.cn>
+	a32d8900782c # 2026-11-25 2026-11-24 nfs/enfs: check client readiness before accessing DNS state ChenXiaoSong <chenxiaosong@kylinos.cn>
+	6c9504af1a3d # 2026-11-24 2026-11-24 nfs/enfs: refresh the valid entry count when updating a shard view ChenXiaoSong <chenxiaosong@kylinos.cn>
+	23d8a32f20af # 2026-11-24 2026-11-24 nfs/enfs: preserve the main transport while pruning remount paths ChenXiaoSong <chenxiaosong@kylinos.cn>
+	fdd067034cde # 2026-11-24 2026-11-24 nfs/enfs: remove obsolete remote paths without explicit local addresses ChenXiaoSong <chenxiaosong@kylinos.cn>
+	25517c1178a9 # 2026-11-24 2026-11-24 nfs/enfs: respect the supported automatic local address limit ChenXiaoSong <chenxiaosong@kylinos.cn>
+	730fad4fcf7b # 2026-11-24 2026-11-24 nfs/enfs: compact bookkeeping for probes without local addresses ChenXiaoSong <chenxiaosong@kylinos.cn>
+	0b01d77fde26 # 2026-11-24 2026-11-24 nfs/enfs: compact bookkeeping for local and remote probe pairs ChenXiaoSong <chenxiaosong@kylinos.cn>
+	15157eaac152 # 2026-11-24 2026-11-24 nfs/enfs: sort complete DNS records with the kernel sorter ChenXiaoSong <chenxiaosong@kylinos.cn>
+	3eeea13ad6c8 # 2026-11-24 2026-11-24 nfs/enfs: keep address lengths paired during duplicate reordering ChenXiaoSong <chenxiaosong@kylinos.cn>
+	80c228ffdcc3 # 2026-11-24 2026-11-24 nfs/enfs: reset removed IP filters and terminate configuration reads ChenXiaoSong <chenxiaosong@kylinos.cn>
+	22a610f690c2 # 2026-11-24 2026-11-24 nfs/enfs: detect exactly truncated proc directory names ChenXiaoSong <chenxiaosong@kylinos.cn>
+	3c50ec7f4404 # 2026-11-24 2026-11-24 nfs/enfs: require space for the full hexadecimal UUID ChenXiaoSong <chenxiaosong@kylinos.cn>
+	ae08a0ee2af3 # 2026-11-25 2026-11-24 nfs/enfs: allocate ping release records atomically ChenXiaoSong <chenxiaosong@kylinos.cn>
+	0d8b3b8b1ab0 # 2026-11-25 2026-11-24 nfs/enfs: allocate lookupcache release records atomically ChenXiaoSong <chenxiaosong@kylinos.cn>
+	a8ccffe2b1a4 # 2026-11-25 2026-11-24 nfs/enfs: complete shard updates before releasing the RPC client ChenXiaoSong <chenxiaosong@kylinos.cn>
+	2cfdaa0d3b17 # 2026-11-24 2026-11-24 nfs/enfs: stop UUID debug lookup on invalid input or shard index ChenXiaoSong <chenxiaosong@kylinos.cn>
+	28ee1b3daea6 # 2026-11-24 2026-11-24 nfs/enfs: reserve space for the file handle debug terminator ChenXiaoSong <chenxiaosong@kylinos.cn>
+	77f2d3df819e # 2026-11-24 2026-11-24 nfs/enfs: drain shard check work before freeing the route cache ChenXiaoSong <chenxiaosong@kylinos.cn>
+	c4811250bc09 # 2026-11-24 2026-11-24 nfs/enfs: handle an empty shard view list during route lookup ChenXiaoSong <chenxiaosong@kylinos.cn>
+	57fdf6999f75 # 2026-11-24 2026-11-24 nfs/enfs: release client list locks on shard check allocation failure ChenXiaoSong <chenxiaosong@kylinos.cn>
+	fa85d0ba0dbb # 2026-11-24 2026-11-24 nfs/enfs: reject link and mount counter underflow ChenXiaoSong <chenxiaosong@kylinos.cn>
+	203b973d6a88 # 2026-11-24 2026-11-24 nfs/enfs: release candidate transports when selection allocation fails ChenXiaoSong <chenxiaosong@kylinos.cn>
+	03266a711fad # 2026-11-24 2026-11-24 nfs/enfs: compare ping timestamps in milliseconds ChenXiaoSong <chenxiaosong@kylinos.cn>
+	51f96eddfe81 # 2026-11-24 2026-11-24 nfs/enfs: initialize address buffers before parsing path addresses ChenXiaoSong <chenxiaosong@kylinos.cn>
+	75528106fec7 # 2026-11-24 2026-11-24 nfs/enfs: unwind initialized subsystems when RPC setup fails ChenXiaoSong <chenxiaosong@kylinos.cn>
+	a7cd61330c21 # 2026-11-24 2026-11-24 nfs/enfs: reject transport probes without an ENFS context ChenXiaoSong <chenxiaosong@kylinos.cn>
+	95ab5f6c3ac3 # 2026-11-24 2026-11-24 nfs/enfs: unwind shard resources after initialization failures ChenXiaoSong <chenxiaosong@kylinos.cn>
+	0be5df75d840 # 2026-11-24 2026-11-24 nfs/enfs: release the DNS workqueue when thread creation fails ChenXiaoSong <chenxiaosong@kylinos.cn>
+	519d9952a00d # 2026-11-24 2026-11-24 nfs/enfs: complete mount probes when RPC submission fails ChenXiaoSong <chenxiaosong@kylinos.cn>
+	82c3bcd48c9b # 2026-10-23 2026-10-23 nfs/enfs: release RPC references after DNS work ZhangGuoDong <zhangguodong@kylinos.cn>
+	a0ef9a9bbf7c # 2026-10-23 2026-10-23 nfs/enfs: free multipath client subobjects ZhangGuoDong <zhangguodong@kylinos.cn>
+	5234d7a8e4db # 2026-10-23 2026-10-23 nfs/enfs: unlock RCU on missing transport context ZhangGuoDong <zhangguodong@kylinos.cn>
+	205ba411df08 # 2026-10-23 2026-10-23 nfs/enfs: stop DNS work setup after refcount failure ZhangGuoDong <zhangguodong@kylinos.cn>
+	6fd9f643d151 # 2026-10-23 2026-10-23 nfs/enfs: assign slots for periodic DNS refresh ZhangGuoDong <zhangguodong@kylinos.cn>
+	4d08e906a4f4 # 2026-10-23 2026-10-23 nfs/enfs: free replaced DNS mount options ZhangGuoDong <zhangguodong@kylinos.cn>
+	a7c4d14bf8a9 # 2026-10-23 2026-10-23 nfs/enfs: log NFSD links and allow runtime export debug toggling ZhangGuoDong <zhangguodong@kylinos.cn>
+	1bcfbf4d1298 # 2026-10-15 2025-12-18 nfs/enfs: wrap some functions and patch formatting ZhangGuoDong <zhangguodong@kylinos.cn>
+	97e15adec684 # 2026-10-14 2026-10-14 nfs/enfs: preserve iostat locks when resetting counters ZhangGuoDong <zhangguodong@kylinos.cn>
+	4bf2c1cde9ae # 2026-10-14 2026-10-14 nfs/enfs: validate LS cache lookup results ZhangGuoDong <zhangguodong@kylinos.cn>
+	23ed373361e6 # 2026-10-14 2026-10-14 nfs/enfs: stop lookup cache work after reference failure ZhangGuoDong <zhangguodong@kylinos.cn>
+	f963f4c7660c # 2026-10-14 2026-10-14 nfs/enfs: validate extended RPC reply counts ZhangGuoDong <zhangguodong@kylinos.cn>
+	466cdb558c35 # 2026-10-13 2026-09-10 nfs/enfs: pin main transport to its local address ZhangGuoDong <zhangguodong@kylinos.cn>
+	ae0e9e4bf804 # 2026-10-08 2026-10-08 nfs/enfs: test recovered path state transitions ZhangGuoDong <zhangguodong@kylinos.cn>
+	ad9bfd2d081b # 2026-10-08 2026-10-08 nfs/enfs: keep recovered path normal below reconnect limit ZhangGuoDong <zhangguodong@kylinos.cn>
+	538f280e8c36 # 2026-10-08 2026-09-09 nfs/enfs: fix proc path local address after link down ZhangGuoDong <zhangguodong@kylinos.cn>
+	c83bfa180d2e # 2025-09-22 2025-09-16 nfs/enfs: reload config when re-adding enfs module ZhangGuoDong <zhangguodong@kylinos.cn>
 	b46237072d12 # nfs/enfs: cleanups in pm_set_path_state()
 	456df8f077c4 # nfs/enfs: prefer normal rpc transport over unstable one
 	1c9eb515727c # nfs/enfs: introduce reconnect time KUnit tests
