@@ -60,7 +60,7 @@ linux-cifs@vger.kernel.org
 git send-email --to=\
 linkinjeon@kernel.org,pc@manguebit.org,\
 ronniesahlberg@gmail.com,sprasad@microsoft.com,tom@talpey.com,bharathsm@microsoft.com,\
-metze@samba.org \
+metze@samba.org,chenxiaosong@chenxiaosong.com \
 --cc=\
 linux-cifs@vger.kernel.org \
 00* \
