@@ -1,7 +1,9 @@
-array=(1 2)
+array=(1 2 3)
+pwd_path=$(pwd)
 image_type=`basename $(pwd)`
 qcow2_file=$(ls *.qcow2)
 dst_path=$(pwd)/../../vm/
+kernel_version=${1:-smb-kernel}
 
 	# echo "-drive file=nvme1,if=none,format=raw,cache=writeback,file.locking=off,id=b_nvme_1 \\" >> ${dst_path}/${element}.${image_type}/start.sh
 	# echo "-device nvme,drive=b_nvme_1,serial=d_b_nvme_1 \\" >> ${dst_path}/${element}.${image_type}/start.sh
@@ -9,6 +11,7 @@ dst_path=$(pwd)/../../vm/
 	# echo "-device nvme,drive=b_nvme_2,serial=d_b_nvme_2 \\" >> ${dst_path}/${element}.${image_type}/start.sh
 for element in ${array[@]}
 do
+	cd $pwd_path
 	if [ ! -d "${dst_path}/${element}.${image_type}" ]
 	then
 		echo "*******************${element}.${image_type}: path do not exist************"
@@ -26,11 +29,18 @@ do
 	gdb_port=`expr 5550 + $element`
 	sed -i "s/00:11:22:33:44:55/00:11:22:33:44:${format_num}/g" ${dst_path}/${element}.${image_type}/start.sh
 	sed -i "s/${qcow2_file}/image.qcow2/g" ${dst_path}/${element}.${image_type}/start.sh
+	sed -i "s/^kernel_version=.*/kernel_version=${kernel_version}/g" ${dst_path}/${element}.${image_type}/start.sh
+	echo "-net nic,model=virtio,macaddr=00:11:22:33:55:${format_num} \\" >> ${dst_path}/${element}.${image_type}/start.sh
 	echo "-drive file=1,if=none,format=raw,cache=writeback,file.locking=off,id=dd_1 \\" >> ${dst_path}/${element}.${image_type}/start.sh
 	echo "-device scsi-hd,drive=dd_1,id=disk_1,logical_block_size=4096,physical_block_size=4096 \\" >> ${dst_path}/${element}.${image_type}/start.sh
 	echo "-drive file=2,if=none,format=raw,cache=writeback,file.locking=off,id=dd_2 \\" >> ${dst_path}/${element}.${image_type}/start.sh
 	echo "-device scsi-hd,drive=dd_2,id=disk_2,logical_block_size=4096,physical_block_size=4096 \\" >> ${dst_path}/${element}.${image_type}/start.sh
-	echo "-gdb tcp::${gdb_port} \\" >> ${dst_path}/${element}.${image_type}/start.sh
+	# echo "-gdb tcp::${gdb_port} \\" >> ${dst_path}/${element}.${image_type}/start.sh
+
+	cd ${dst_path}/${element}.${image_type}/
+	rm -rf 1 2 3
+	fallocate -l 5G 1
+	fallocate -l 5G 2
 done
 
 echo "###############successful####################"
