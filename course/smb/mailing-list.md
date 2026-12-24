@@ -63,12 +63,12 @@ ronniesahlberg@gmail.com,sprasad@microsoft.com,tom@talpey.com,bharathsm@microsof
 metze@samba.org,chenxiaosong@chenxiaosong.com \
 --cc=\
 linux-cifs@vger.kernel.org \
-00* \
+00*
 
 # kernel server
 git send-email --to=\
 linkinjeon@kernel.org,\
-tom@talpey.com,senozhatsky@chromium.org,chenxiaosong@chenxiaosong.com \
+tom@talpey.com,senozhatsky@chromium.org,chenxiaosong@chenxiaosong.com,metze@samba.org \
 --cc=\
 linux-cifs@vger.kernel.org \
 00*
