@@ -2,16 +2,6 @@
 - [我的博导张志为老师](https://faculty.xidian.edu.cn/zwzhang/zh_CN/index.htm)
 - [2025中国最好学科排名（网络空间安全）](https://www.shanghairanking.cn/rankings/bcsr/2025/0839)
 - [2025中国大学专业排名(网络空间安全)](https://www.shanghairanking.cn/rankings/bcmr/2025/080911TK)
-- [统一身份认证](https://ids.xidian.edu.cn/authserver/login)
-- [校医院](https://xyy.xidian.edu.cn), [医保及体检管理系统](http://ybtjxt.xidian.edu.cn)
-- [aTrust 使用手册](https://xxzx.xidian.edu.cn/info/1225/4333.htm)
-- [下载客户端](https://atrust.xidian.edu.cn): [windows下载链接](https://atrust.xidian.edu.cn/resource/client/windows/aTrustInstaller.exe?upgradeType=gray)
-- 学在西电
-  - [WIN 版](https://x.ananas.chaoxing.com/win/xidian_ia32_4.4.5_202208211129.exe),
-  - [MAC 版](https://x.ananas.chaoxing.com/mac/xidian_x64_4.4.5_202208211129.dmg),
-  - [网页](https://learning.xidian.edu.cn/portal): [个人空间 > 录直播应用，观看录播需要登录aTrust](https://i.mooc.chaoxing.com/space/index?t=1789821850958)
-- [西电智课平台](https://i.chaoxing.com/base)
-- [西电研究生院官网](https://gr.xidian.edu.cn/)—[研究生在线学习平台](https://xidianyjs.yuketang.cn/)，[网上在线课程的开课通知](https://gr.xidian.edu.cn/info/1073/20794.htm)
 
 # smb特性
 
