@@ -3,6 +3,17 @@
 - [2025中国最好学科排名（网络空间安全）](https://www.shanghairanking.cn/rankings/bcsr/2025/0839)
 - [2025中国大学专业排名(网络空间安全)](https://www.shanghairanking.cn/rankings/bcmr/2025/080911TK)
 
+# todo
+
+- 心理健康，手写
+- 最优化方法，
+- 中国马克思主义与当代，12月31日前完成笔记邮寄
+- 项目管理，12月29日期末考试
+- 高级计算机网络，
+- 网络空间安全高级技术，
+- 科技文档写作，1月9日期末综合测验
+- 工程伦理学，1月10日前发邮件交作业
+
 # smb特性
 
 和smb client maintainer的交流:
